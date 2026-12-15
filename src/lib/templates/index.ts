@@ -1,5 +1,8 @@
 import { TRAVEL_TEMPLATE } from './travel'
 import { CLINIC_TEMPLATE } from './clinic'
+import { REAL_ESTATE_TEMPLATE } from './real-estate'
+import { PRODUCT_SELLING_TEMPLATE } from './product-selling'
+import { SERVICE_SELLING_TEMPLATE } from './service-selling'
 import type { IndustryTemplate, IndustryTemplateId, TemplateListing } from './types'
 
 export * from './types'
@@ -8,24 +11,9 @@ export * from './types'
 export const TEMPLATE_LISTINGS: TemplateListing[] = [
   { status: 'ready', template: TRAVEL_TEMPLATE },
   { status: 'ready', template: CLINIC_TEMPLATE },
-  {
-    status: 'planned',
-    id: 'real_estate',
-    name: 'Real estate',
-    description: 'Property enquiries, site visits, budgets and deal stages.',
-  },
-  {
-    status: 'planned',
-    id: 'product_selling',
-    name: 'Product selling',
-    description: 'Orders, catalogue questions, delivery updates and repeat buyers.',
-  },
-  {
-    status: 'planned',
-    id: 'service_selling',
-    name: 'Service selling',
-    description: 'Leads, proposals, bookings and after-service follow-ups.',
-  },
+  { status: 'ready', template: REAL_ESTATE_TEMPLATE },
+  { status: 'ready', template: PRODUCT_SELLING_TEMPLATE },
+  { status: 'ready', template: SERVICE_SELLING_TEMPLATE },
 ]
 
 export function getTemplate(id: string): IndustryTemplate | null {
