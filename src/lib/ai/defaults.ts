@@ -31,7 +31,9 @@ export const HANDOFF_SENTINEL = '[[HANDOFF]]'
 export const DEFAULT_HANDOFF_CUSTOMER_MESSAGE =
   'Thanks for your message! A GrabThatTrip travel expert will reply to you here shortly.'
 
-export function handoffCustomerMessage(): string | null {
+export function handoffCustomerMessage(accountMessage?: string | null): string | null {
+  const custom = accountMessage?.trim()
+  if (custom) return custom
   const raw = process.env.AI_HANDOFF_MESSAGE?.trim()
   if (!raw) return DEFAULT_HANDOFF_CUSTOMER_MESSAGE
   if (raw.toLowerCase() === 'off') return null

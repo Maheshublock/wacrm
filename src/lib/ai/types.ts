@@ -31,6 +31,9 @@ export interface AiConfig {
    *  knowledge base is embedded and semantic retrieval turns on; when
    *  null, retrieval falls back to lexical full-text search. */
   embeddingsApiKey: string | null
+  /** Text sent to the customer when auto-reply hands off to a human.
+   *  Null = the built-in default. */
+  handoffMessage: string | null
 }
 
 /** A single conversation turn in the shape both providers accept. */

@@ -109,6 +109,7 @@ function aiConfig(overrides: Partial<AiConfig> = {}): AiConfig {
     autoReplyMaxPerConversation: 3,
     handoffAgentId: null,
     embeddingsApiKey: null,
+    handoffMessage: null,
     ...overrides,
   }
 }
@@ -338,6 +339,19 @@ describe('dispatchInboundToAiReply — handoff', () => {
     await dispatchInboundToAiReply(ARGS)
     expect(h.engineSendText.mock.calls[0][0]).toMatchObject({
       text: 'Our team will call you soon.',
+    })
+    vi.unstubAllEnvs()
+  })
+
+  it('prefers the account\'s own handoff message over the default', async () => {
+    vi.stubEnv('AI_HANDOFF_MESSAGE', 'Env text')
+    h.loadAiConfig.mockResolvedValue(
+      aiConfig({ handoffMessage: 'Kamil from GTT will call you in 10 minutes.' }),
+    )
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.engineSendText.mock.calls[0][0]).toMatchObject({
+      text: 'Kamil from GTT will call you in 10 minutes.',
     })
     vi.unstubAllEnvs()
   })
