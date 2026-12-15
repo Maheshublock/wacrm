@@ -7737,3 +7737,18 @@ COMMENT ON COLUMN messages.error_details IS
   'Meta''s human-readable explanation for this message '
   '(errors[0].error_data.details, falling back to errors[0].message). NULL '
   'when Meta reported no error or supplied no explanation.';
+
+-- ============================================================
+-- API role grants (added for new Supabase projects)
+-- ============================================================
+-- Newer Supabase projects no longer auto-grant tables created from the
+-- SQL Editor to the API roles, which makes the app fail with
+-- "Could not load account context". Every table above has row-level
+-- security enabled, so these grants only expose rows the policies allow.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to anon, authenticated, service_role;
+grant all on all sequences in schema public to anon, authenticated, service_role;
+grant execute on all functions in schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
