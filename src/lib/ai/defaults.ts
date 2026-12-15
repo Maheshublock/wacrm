@@ -23,6 +23,21 @@ export const AI_PROVIDER_DEFAULT_MODEL: Record<AiProvider, string> = {
  */
 export const HANDOFF_SENTINEL = '[[HANDOFF]]'
 
+/**
+ * Sent to the customer when the auto-reply bot hands a chat to a human,
+ * so they aren't left waiting in silence. Override with
+ * `AI_HANDOFF_MESSAGE`; set it to "off" to send nothing.
+ */
+export const DEFAULT_HANDOFF_CUSTOMER_MESSAGE =
+  'Thanks for your message! A GrabThatTrip travel expert will reply to you here shortly.'
+
+export function handoffCustomerMessage(): string | null {
+  const raw = process.env.AI_HANDOFF_MESSAGE?.trim()
+  if (!raw) return DEFAULT_HANDOFF_CUSTOMER_MESSAGE
+  if (raw.toLowerCase() === 'off') return null
+  return raw
+}
+
 /** Cap on generated reply length — keeps WhatsApp replies short and
  *  bounds token spend on the caller's own key. */
 export const MAX_OUTPUT_TOKENS = 1024
