@@ -1966,7 +1966,20 @@
       "phoneNumberIdNotNumeric": "O Phone Number ID deve conter apenas dígitos. Copie o id numérico em Meta → WhatsApp → Configuração da API, não o número de telefone em si.",
       "wabaIdNotNumeric": "O ID da conta do WhatsApp Business deve conter apenas dígitos. Copie-o em Meta → WhatsApp → Configuração da API.",
       "wabaSubscribed": "A conta do WhatsApp Business está inscrita neste app — os webhooks de entrada podem ser entregues.",
-      "wabaNotSubscribed": "A conta do WhatsApp Business não está inscrita neste app, então a Meta não entregará webhooks de entrada. Informe novamente o token de acesso e salve de novo para inscrevê-la."
+      "wabaNotSubscribed": "A conta do WhatsApp Business não está inscrita neste app, então a Meta não entregará webhooks de entrada. Informe novamente o token de acesso e salve de novo para inscrevê-la.",
+      "embeddedSignup": {
+        "title": "Conecte o WhatsApp com um clique",
+        "description": "Entre com o Facebook e escolha ou adicione o número da sua empresa. Sem IDs ou tokens para copiar.",
+        "button": "Conectar WhatsApp",
+        "connecting": "Conectando...",
+        "connected": "WhatsApp conectado",
+        "failed": "Não foi possível conectar o WhatsApp. Tente de novo ou use a configuração manual abaixo.",
+        "billingNote": "A Meta cobra as tarifas de mensagens do WhatsApp na sua própria conta Meta. Adicione uma forma de pagamento no Meta Business Manager para falar com clientes.",
+        "pinIntro": "PIN de verificação em duas etapas do seu número:",
+        "pinNote": "Guarde em local seguro. Você precisará dele se mover este número para outro aplicativo. Ele não será mostrado de novo.",
+        "pinCopied": "PIN copiado",
+        "copy": "Copiar"
+      }
     },
     "sections": {
       "overview": "Visão geral",
