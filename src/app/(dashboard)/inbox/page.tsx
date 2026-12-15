@@ -593,8 +593,8 @@ function InboxPageInner() {
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (
         <div className="flex shrink-0 items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-4 py-2">
-          <WifiOff className="h-4 w-4 text-amber-400" />
-          <p className="text-xs text-amber-400">
+          <WifiOff className="h-4 w-4 text-amber-700 dark:text-amber-400" />
+          <p className="text-xs text-amber-700 dark:text-amber-400">
             {t("whatsappNotConnected")}
           </p>
         </div>
@@ -658,7 +658,9 @@ function InboxPageInner() {
             agent hasn't collapsed it via the thread-header toggle (#258).
             Below `lg` it isn't rendered at all (`panelFits`), so the
             toggle — which is itself desktop-only — never affects it. */}
-        {contactPanelOpen && panelFits && (
+        {/* Hidden until a chat is open: with nothing selected it only
+            repeated "Select a conversation" and took a third of the width. */}
+        {contactPanelOpen && panelFits && activeContact && (
           <div className="hidden lg:block">
             <ContactSidebar contact={activeContact} />
           </div>
