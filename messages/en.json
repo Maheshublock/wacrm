@@ -527,13 +527,19 @@
     },
     "aiBanner": {
       "pausedTitle": "AI assistant is paused here",
-      "activeText": "AI assistant is replying automatically",
+      "activeText": "AI is replying to this chat",
       "takeOver": "Take over",
       "resume": "Resume AI",
-      "tookOver": "You’ve taken over this chat.",
-      "resumed": "AI resumed.",
+      "tookOver": "You’re handling this chat now — the AI is paused here.",
+      "resumed": "The AI will reply in this chat.",
       "updateError": "Couldn’t update the AI assistant.",
-      "networkError": "Couldn’t reach the server."
+      "networkError": "Couldn’t reach the server.",
+      "humanText": "A team member is handling this chat",
+      "modeAi": "AI",
+      "modeHuman": "Human",
+      "switchLabel": "Who replies in this chat",
+      "autoReplyOffText": "AI auto-reply is off for all chats",
+      "openSetup": "Turn on in AI Agents"
     }
   },
   "Contacts": {
@@ -2211,7 +2217,9 @@
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL for the OpenAI-compatible API, for example https://api.groq.com/openai/v1. /chat/completions is added automatically unless you include that path yourself.",
       "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API.",
-      "loading": "Loading…"
+      "loading": "Loading…",
+      "handoffMessage": "Message when handing over",
+      "handoffMessageDesc": "Sent to the customer when the bot hands the chat to your team. Leave empty to use the default shown."
     },
     "aiKnowledge": {
       "loadFailed": "Failed to load knowledge base",

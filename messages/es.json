@@ -527,13 +527,19 @@
     },
     "aiBanner": {
       "pausedTitle": "El asistente de IA está en pausa aquí",
-      "activeText": "El asistente de IA está respondiendo automáticamente",
+      "activeText": "La IA responde en este chat",
       "takeOver": "Tomar el control",
       "resume": "Reanudar IA",
-      "tookOver": "Tomaste el control de este chat.",
-      "resumed": "IA reanudada.",
+      "tookOver": "Ahora atiendes este chat; la IA está en pausa aquí.",
+      "resumed": "La IA responderá en este chat.",
       "updateError": "No se pudo actualizar el asistente de IA.",
-      "networkError": "No se pudo conectar con el servidor."
+      "networkError": "No se pudo conectar con el servidor.",
+      "humanText": "Un miembro del equipo atiende este chat",
+      "modeAi": "IA",
+      "modeHuman": "Humano",
+      "switchLabel": "Quién responde en este chat",
+      "autoReplyOffText": "La respuesta automática con IA está desactivada para todos los chats",
+      "openSetup": "Activar en Agentes IA"
     }
   },
   "Contacts": {
@@ -2211,7 +2217,9 @@
       "baseUrl": "URL base",
       "baseUrlHint": "URL base de la API compatible con OpenAI, por ejemplo https://api.groq.com/openai/v1. /chat/completions se añade automáticamente, salvo que incluyas esa ruta.",
       "missingBaseUrl": "Introduce la URL base de la API compatible con OpenAI.",
-      "loading": "Cargando…"
+      "loading": "Cargando…",
+      "handoffMessage": "Mensaje al transferir",
+      "handoffMessageDesc": "Se envía al cliente cuando el bot pasa el chat a tu equipo. Déjalo vacío para usar el mensaje predeterminado."
     },
     "aiKnowledge": {
       "loadFailed": "Error al cargar la base de conocimiento",

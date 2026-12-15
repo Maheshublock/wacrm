@@ -12,6 +12,10 @@ function configResponse(body: Record<string, unknown>, ok = true) {
 const LIVE = { configured: true, is_active: true, auto_reply_enabled: true }
 const OFF = { configured: true, is_active: true, auto_reply_enabled: false }
 
+const ON_STATUS = { autoReplyOn: true, aiActive: true }
+const DRAFTS_ONLY = { autoReplyOn: false, aiActive: true }
+const NONE = { autoReplyOn: false, aiActive: false }
+
 let clock = 0
 const now = () => clock
 
@@ -23,7 +27,7 @@ beforeEach(() => {
 describe('fetchAiAccountStatus', () => {
   it('serves a cached status within the TTL', async () => {
     const fetchImpl = vi.fn(async () => configResponse(LIVE)) as unknown as typeof fetch
-    expect(await fetchAiAccountStatus('acc', fetchImpl, now)).toEqual({ autoReplyOn: true })
+    expect(await fetchAiAccountStatus('acc', fetchImpl, now)).toEqual(ON_STATUS)
     clock += AI_ACCOUNT_STATUS_TTL_MS - 1
     await fetchAiAccountStatus('acc', fetchImpl, now)
     expect(fetchImpl).toHaveBeenCalledTimes(1)
@@ -36,7 +40,7 @@ describe('fetchAiAccountStatus', () => {
       .mockResolvedValueOnce(configResponse(OFF)) as unknown as typeof fetch
     await fetchAiAccountStatus('acc', fetchImpl, now)
     clock += AI_ACCOUNT_STATUS_TTL_MS
-    expect(await fetchAiAccountStatus('acc', fetchImpl, now)).toEqual({ autoReplyOn: false })
+    expect(await fetchAiAccountStatus('acc', fetchImpl, now)).toEqual(DRAFTS_ONLY)
   })
 
   it('refetches immediately after invalidation', async () => {
@@ -46,7 +50,7 @@ describe('fetchAiAccountStatus', () => {
       .mockResolvedValueOnce(configResponse(OFF)) as unknown as typeof fetch
     await fetchAiAccountStatus('acc', fetchImpl, now)
     invalidateAiAccountStatus()
-    expect(await fetchAiAccountStatus('acc', fetchImpl, now)).toEqual({ autoReplyOn: false })
+    expect(await fetchAiAccountStatus('acc', fetchImpl, now)).toEqual(DRAFTS_ONLY)
   })
 
   it('keeps accounts separate and does not cache failures', async () => {
@@ -55,10 +59,10 @@ describe('fetchAiAccountStatus', () => {
       .mockResolvedValueOnce(configResponse({}, false))
       .mockResolvedValueOnce(configResponse(LIVE))
       .mockResolvedValueOnce(configResponse(OFF)) as unknown as typeof fetch
-    expect(await fetchAiAccountStatus('a', fetchImpl, now)).toEqual({ autoReplyOn: false })
-    expect(await fetchAiAccountStatus('a', fetchImpl, now)).toEqual({ autoReplyOn: true })
-    expect(await fetchAiAccountStatus('b', fetchImpl, now)).toEqual({ autoReplyOn: false })
-    expect(await fetchAiAccountStatus('a', fetchImpl, now)).toEqual({ autoReplyOn: true })
+    expect(await fetchAiAccountStatus('a', fetchImpl, now)).toEqual(NONE)
+    expect(await fetchAiAccountStatus('a', fetchImpl, now)).toEqual(ON_STATUS)
+    expect(await fetchAiAccountStatus('b', fetchImpl, now)).toEqual(DRAFTS_ONLY)
+    expect(await fetchAiAccountStatus('a', fetchImpl, now)).toEqual(ON_STATUS)
     expect(fetchImpl).toHaveBeenCalledTimes(3)
   })
 })

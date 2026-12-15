@@ -527,13 +527,19 @@
     },
     "aiBanner": {
       "pausedTitle": "이 대화에서 AI 어시스턴트가 일시 중지됨",
-      "activeText": "AI 어시스턴트가 자동으로 응답 중입니다",
+      "activeText": "AI가 이 채팅에 응답하고 있습니다",
       "takeOver": "직접 처리",
       "resume": "AI 재개",
-      "tookOver": "이 대화를 직접 처리하기 시작했습니다.",
-      "resumed": "AI가 재개되었습니다.",
+      "tookOver": "이제 이 채팅을 직접 담당합니다. 여기서는 AI가 일시 중지됩니다.",
+      "resumed": "이 채팅에서 AI가 응답합니다.",
       "updateError": "AI 어시스턴트를 업데이트하지 못했습니다.",
-      "networkError": "서버에 연결할 수 없습니다."
+      "networkError": "서버에 연결할 수 없습니다.",
+      "humanText": "팀원이 이 채팅을 담당하고 있습니다",
+      "modeAi": "AI",
+      "modeHuman": "사람",
+      "switchLabel": "이 채팅의 응답자",
+      "autoReplyOffText": "모든 채팅에서 AI 자동 응답이 꺼져 있습니다",
+      "openSetup": "AI 에이전트에서 켜기"
     }
   },
   "Contacts": {
@@ -2211,7 +2217,9 @@
       "baseUrl": "기본 URL",
       "baseUrlHint": "OpenAI 호환 API의 기본 URL입니다. 예: https://api.groq.com/openai/v1. /chat/completions 경로는 직접 입력하지 않는 경우 자동으로 추가됩니다.",
       "missingBaseUrl": "OpenAI 호환 API의 기본 URL을 입력하세요.",
-      "loading": "불러오는 중…"
+      "loading": "불러오는 중…",
+      "handoffMessage": "인계 시 메시지",
+      "handoffMessageDesc": "봇이 채팅을 팀에 넘길 때 고객에게 보내는 메시지입니다. 비워 두면 기본 메시지가 사용됩니다."
     },
     "aiKnowledge": {
       "loadFailed": "지식베이스를 불러오지 못했습니다",

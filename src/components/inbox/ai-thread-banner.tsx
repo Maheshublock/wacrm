@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Sparkles, Hand, Undo2, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { Sparkles, Hand, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
@@ -29,12 +30,14 @@ interface AiThreadBannerProps {
 }
 
 /**
- * Inbox banner that surfaces + controls the AI auto-reply bot per
- * conversation:
- *   - bot active here → "AI is replying automatically" + [Take over]
- *   - bot paused here → the handoff note (if any) + [Resume AI]
- * Renders nothing when the account has no auto-reply configured, or when
- * the bot is active but a human already owns the thread (nothing to do).
+ * Inbox bar with an AI ⇄ Human switch for each conversation:
+ *   - AI    → the bot answers this chat (switching to it releases any
+ *             assignment and resets the bot's reply count here)
+ *   - Human → the bot is paused here and the chat is assigned to the
+ *             agent who switched (or whoever a handoff routed it to);
+ *             the handoff note, if any, is shown
+ * When AI drafts are on but account-wide auto-reply is off, shows a hint
+ * linking to the AI setup instead. Renders nothing when AI isn't set up.
  */
 export function AiThreadBanner({
   conversationId,
@@ -47,6 +50,7 @@ export function AiThreadBanner({
   const t = useTranslations("Inbox.aiBanner");
   const { accountId } = useAuth();
   const [autoReplyOn, setAutoReplyOn] = useState<boolean | null>(null);
+  const [aiActive, setAiActive] = useState(false);
   const [busy, setBusy] = useState(false);
   // Optimistic local mirror of the pause flag so the banner flips
   // instantly on click; re-seeds whenever the thread (or its server
@@ -57,7 +61,11 @@ export function AiThreadBanner({
   useEffect(() => {
     if (!accountId) return;
     let alive = true;
-    fetchAiAccountStatus(accountId).then((s) => alive && setAutoReplyOn(s.autoReplyOn));
+    fetchAiAccountStatus(accountId).then((s) => {
+      if (!alive) return;
+      setAutoReplyOn(s.autoReplyOn);
+      setAiActive(s.aiActive);
+    });
     return () => {
       alive = false;
     };
@@ -100,43 +108,77 @@ export function AiThreadBanner({
     [conversationId, currentUserId, onChange, t],
   );
 
-  // Account has no auto-reply → nothing to show. (Still loading → nothing.)
-  if (!autoReplyOn) return null;
+  // Still loading → nothing.
+  if (autoReplyOn === null) return null;
 
-  // Paused here (a human took over, or the model handed off).
-  if (paused) {
+  // AI drafts are on but the account-wide auto-reply switch is off: the
+  // per-chat switch would have no effect, so point to where it lives.
+  if (!autoReplyOn) {
+    if (!aiActive) return null;
     return (
       <Banner tone="muted">
-        <div className="min-w-0 flex-1">
-          <p className="font-medium text-foreground">{t("pausedTitle")}</p>
-          {handoffSummary && (
-            <p className="truncate text-muted-foreground" title={handoffSummary}>
-              {handoffSummary}
-            </p>
-          )}
-        </div>
-        <BannerButton onClick={() => toggle(false)} busy={busy} icon={Undo2}>
-          {t("resume")}
-        </BannerButton>
+        <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
+        <span className="min-w-0 flex-1 truncate text-muted-foreground">
+          {t("autoReplyOffText")}
+        </span>
+        <Link
+          href="/agents"
+          className="flex-shrink-0 font-medium text-primary hover:underline"
+        >
+          {t("openSetup")}
+        </Link>
       </Banner>
     );
   }
 
-  // Active, but a human already owns it → the bot won't fire; no banner.
-  if (assignedAgentId) return null;
+  // Who answers this chat right now. A human owns it when the bot was
+  // paused here (take over / handoff) or someone is assigned — the bot
+  // never replies in an assigned thread.
+  const mode: "ai" | "human" = paused || assignedAgentId ? "human" : "ai";
 
-  // Active on this thread.
   return (
-    <Banner tone="primary">
-      <div className="flex min-w-0 flex-1 items-center gap-1.5">
-        <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
-        <span className="truncate font-medium text-foreground">
-          {t("activeText")}
-        </span>
+    <Banner tone={mode === "ai" ? "primary" : "muted"}>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-1.5 font-medium text-foreground">
+          {mode === "ai" ? (
+            <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
+          ) : (
+            <Hand className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
+          )}
+          <span className="truncate">
+            {mode === "ai" ? t("activeText") : t("humanText")}
+          </span>
+        </p>
+        {mode === "human" && paused && handoffSummary && (
+          <p className="truncate text-muted-foreground" title={handoffSummary}>
+            {handoffSummary}
+          </p>
+        )}
       </div>
-      <BannerButton onClick={() => toggle(true)} busy={busy} icon={Hand}>
-        {t("takeOver")}
-      </BannerButton>
+      <div
+        role="radiogroup"
+        aria-label={t("switchLabel")}
+        className="inline-flex flex-shrink-0 items-center rounded-full border border-border bg-card p-0.5"
+      >
+        <SwitchOption
+          active={mode === "ai"}
+          busy={busy && mode !== "ai"}
+          disabled={busy}
+          icon={Sparkles}
+          onClick={() => mode !== "ai" && toggle(false)}
+        >
+          {t("modeAi")}
+        </SwitchOption>
+        <SwitchOption
+          active={mode === "human"}
+          busy={busy && mode !== "human"}
+          disabled={busy}
+          icon={Hand}
+          onClick={() => mode !== "human" && toggle(true)}
+        >
+          {t("modeHuman")}
+        </SwitchOption>
+      </div>
     </Banner>
   );
 }
@@ -162,23 +204,34 @@ function Banner({
   );
 }
 
-function BannerButton({
-  onClick,
+function SwitchOption({
+  active,
   busy,
+  disabled,
   icon: Icon,
+  onClick,
   children,
 }: {
-  onClick: () => void;
+  active: boolean;
   busy: boolean;
+  disabled: boolean;
   icon: typeof Hand;
+  onClick: () => void;
   children: React.ReactNode;
 }) {
   return (
     <button
       type="button"
+      role="radio"
+      aria-checked={active}
       onClick={onClick}
-      disabled={busy}
-      className="inline-flex flex-shrink-0 items-center gap-1 rounded-md border border-border bg-card px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-60"
+      disabled={disabled}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition-colors disabled:opacity-60",
+        active
+          ? "bg-primary text-primary-foreground shadow-sm"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+      )}
     >
       {busy ? (
         <Loader2 className="h-3 w-3 animate-spin" />

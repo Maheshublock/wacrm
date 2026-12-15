@@ -185,7 +185,7 @@ export async function dispatchInboundToAiReply(
       // go silent. Skipped if they've already sent something newer (that
       // inbound will see the thread is handed off). Best-effort: a failed
       // send must not undo the handoff above.
-      const handoffText = handoffCustomerMessage()
+      const handoffText = handoffCustomerMessage(config.handoffMessage)
       if (
         handoffText &&
         !(

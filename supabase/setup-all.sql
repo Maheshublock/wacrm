@@ -7737,3 +7737,13 @@ COMMENT ON COLUMN messages.error_details IS
   'Meta''s human-readable explanation for this message '
   '(errors[0].error_data.details, falling back to errors[0].message). NULL '
   'when Meta reported no error or supplied no explanation.';
+
+-- ============================================================
+-- 061_ai_handoff_message.sql
+-- ============================================================
+-- Custom text the AI auto-reply sends the customer when it hands a chat
+-- to a human. NULL = use the built-in default message.
+ALTER TABLE ai_configs ADD COLUMN IF NOT EXISTS handoff_message text;
+
+COMMENT ON COLUMN ai_configs.handoff_message IS
+  'Message sent to the customer when the AI bot hands the conversation to a human. NULL uses the default.';
