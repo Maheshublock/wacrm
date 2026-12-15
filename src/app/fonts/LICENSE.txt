@@ -1,0 +1,3 @@
+Lato (c) Łukasz Dziedzic and Questrial (c) Joe Prince are licensed under
+the SIL Open Font License 1.1 — https://openfontlicense.org
+Files taken from the @fontsource/lato and @fontsource/questrial packages.
