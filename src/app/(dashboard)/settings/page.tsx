@@ -20,6 +20,7 @@ import { InboxSettings } from '@/components/settings/inbox-settings';
 import { MembersTab } from '@/components/settings/members-tab';
 import { ApiKeysSettings } from '@/components/settings/api-keys-settings';
 import { BrandingSettings } from '@/components/settings/branding-settings';
+import { IndustryTemplateSettings } from '@/components/settings/industry-template-settings';
 import {
   resolveSection,
   type SettingsSection,
@@ -77,6 +78,7 @@ function SettingsPageInner() {
     security: <SecurityPanel />,
     appearance: <AppearancePanel />,
     branding: <BrandingSettings />,
+    industryTemplate: <IndustryTemplateSettings />,
     whatsapp: <WhatsAppConfig />,
     templates: <TemplateManager />,
     'quick-replies': <QuickRepliesManager />,
