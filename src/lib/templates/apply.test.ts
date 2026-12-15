@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { applyTemplate } from './apply'
 import { TRAVEL_TEMPLATE } from './travel'
+import { CLINIC_TEMPLATE } from './clinic'
 import { TEMPLATE_LISTINGS, fillCompany, getTemplate, isTemplateId } from './index'
 
 type Row = Record<string, unknown>
@@ -124,19 +125,48 @@ describe('applyTemplate (travel)', () => {
 })
 
 describe('template registry', () => {
-  it('lists all five industries with travel ready', () => {
+  it('lists all five industries with travel and clinic ready', () => {
     expect(TEMPLATE_LISTINGS).toHaveLength(5)
     expect(getTemplate('travel')).toBe(TRAVEL_TEMPLATE)
-    expect(getTemplate('clinic')).toBeNull()
+    expect(getTemplate('clinic')).toBe(CLINIC_TEMPLATE)
+    expect(getTemplate('real_estate')).toBeNull()
     expect(isTemplateId('real_estate')).toBe(true)
     expect(isTemplateId('bakery')).toBe(false)
   })
 
   it('keeps templates free of one company\'s details', () => {
-    const text = JSON.stringify(TRAVEL_TEMPLATE).toLowerCase()
-    for (const word of ['grabthattrip', 'gtt', '+91', '@', '₹']) {
-      expect(text).not.toContain(word)
+    for (const tpl of [TRAVEL_TEMPLATE, CLINIC_TEMPLATE]) {
+      const text = JSON.stringify(tpl).toLowerCase()
+      for (const word of ['grabthattrip', 'gtt', '+91', '@', '₹']) {
+        expect(text).not.toContain(word)
+      }
     }
+  })
+
+  it('gives every ready template unique names and valid colours', () => {
+    for (const l of TEMPLATE_LISTINGS) {
+      if (l.status !== 'ready') continue
+      const tpl = l.template
+      const lists = [
+        tpl.fields,
+        tpl.tags.map((t) => t.name),
+        tpl.pipelines.map((p) => p.name),
+        tpl.quickReplies.map((q) => q.title),
+      ]
+      for (const names of lists) {
+        expect(new Set(names.map((n) => n.toLowerCase())).size).toBe(names.length)
+      }
+      const colours = [...tpl.tags, ...tpl.pipelines.flatMap((p) => p.stages)].map((x) => x.color)
+      for (const c of colours) expect(c).toMatch(/^#[0-9a-f]{6}$/)
+      expect(tpl.aiInstructions).toContain('{company}')
+    }
+  })
+
+  it('applies the clinic template on an empty account', async () => {
+    const { db, tables } = fakeDb()
+    const report = await applyTemplate(db, CLINIC_TEMPLATE, CTX)
+    expect(report.pipelines.created).toBe(2)
+    expect(tables.quick_replies.find((q) => q.title === 'Reminder')?.content_text).toContain('Sunrise Travels')
   })
 
   it('fills {company}, with a fallback for a blank name', () => {

@@ -1,4 +1,5 @@
 import { TRAVEL_TEMPLATE } from './travel'
+import { CLINIC_TEMPLATE } from './clinic'
 import type { IndustryTemplate, IndustryTemplateId, TemplateListing } from './types'
 
 export * from './types'
@@ -6,12 +7,7 @@ export * from './types'
 /** Every industry, in display order. Planned ones show as "coming soon". */
 export const TEMPLATE_LISTINGS: TemplateListing[] = [
   { status: 'ready', template: TRAVEL_TEMPLATE },
-  {
-    status: 'planned',
-    id: 'clinic',
-    name: 'Clinic or salon',
-    description: 'Appointments, patient or client details, reminders and follow-ups.',
-  },
+  { status: 'ready', template: CLINIC_TEMPLATE },
   {
     status: 'planned',
     id: 'real_estate',
