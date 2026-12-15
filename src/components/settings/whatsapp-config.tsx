@@ -17,6 +17,10 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { useTranslations } from 'next-intl';
+import {
+  ConnectWhatsAppButton,
+  embeddedSignupEnabled,
+} from './connect-whatsapp-button';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -737,6 +741,15 @@ export function WhatsAppConfig() {
               </div>
             )}
           </Alert>
+        )}
+
+        {/* One-click connect (Meta Embedded Signup), when switched on. */}
+        {embeddedSignupEnabled && canEditSettings && (
+          <ConnectWhatsAppButton
+            onConnected={async () => {
+              if (accountId) await fetchConfig(accountId);
+            }}
+          />
         )}
 
         {/* API Credentials */}

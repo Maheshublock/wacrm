@@ -1260,3 +1260,34 @@ export async function downloadMedia(
   const buffer = Buffer.from(await response.arrayBuffer())
   return { buffer, contentType }
 }
+
+export interface ExchangeEmbeddedSignupCodeArgs {
+  /** One-time code from Embedded Signup (FB.login authResponse.code). */
+  code: string
+  appId: string
+  appSecret: string
+}
+
+/**
+ * Exchange the code Embedded Signup returns for the business customer's
+ * business token (GET /oauth/access_token). Server-to-server only: it
+ * uses the app secret. The code is single-use and expires within about
+ * 30 seconds, so call this as soon as it arrives.
+ */
+export async function exchangeEmbeddedSignupCode(
+  args: ExchangeEmbeddedSignupCodeArgs
+): Promise<string> {
+  const params = new URLSearchParams({
+    client_id: args.appId,
+    client_secret: args.appSecret,
+    code: args.code,
+  })
+  const response = await fetch(`${META_API_BASE}/oauth/access_token?${params.toString()}`)
+  if (!response.ok) {
+    await throwMetaError(response, `Meta API error: ${response.status}`)
+  }
+  const json = (await response.json().catch(() => null)) as { access_token?: unknown } | null
+  const token = typeof json?.access_token === 'string' ? json.access_token : ''
+  if (!token) throw new Error('Meta did not return an access token for this code')
+  return token
+}
