@@ -3,7 +3,7 @@ import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
 import { generateReply } from './generate'
-import { buildSystemPrompt } from './defaults'
+import { buildSystemPrompt, handoffCustomerMessage } from './defaults'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
 import { latestUserMessage } from './query'
@@ -180,6 +180,31 @@ export async function dispatchInboundToAiReply(
           .update({ assigned_agent_id: config.handoffAgentId })
           .eq('id', conversationId)
           .is('assigned_agent_id', null)
+      }
+      // Tell the customer a person will pick this up, so the chat doesn't
+      // go silent. Skipped if they've already sent something newer (that
+      // inbound will see the thread is handed off). Best-effort: a failed
+      // send must not undo the handoff above.
+      const handoffText = handoffCustomerMessage()
+      if (
+        handoffText &&
+        !(
+          inboundMessageId &&
+          (await hasNewerInbound(db, conversationId, inboundMessageId))
+        )
+      ) {
+        try {
+          await engineSendText({
+            accountId,
+            userId: configOwnerUserId,
+            conversationId,
+            contactId,
+            text: handoffText,
+            aiGenerated: true,
+          })
+        } catch (sendErr) {
+          console.error('[ai auto-reply] handoff message failed:', sendErr)
+        }
       }
       return
     }

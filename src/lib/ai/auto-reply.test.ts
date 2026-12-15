@@ -87,6 +87,7 @@ vi.mock('./admin-client', () => ({
 }))
 
 import { dispatchInboundToAiReply } from './auto-reply'
+import { DEFAULT_HANDOFF_CUSTOMER_MESSAGE } from './defaults'
 
 const ARGS = {
   accountId: 'acct-1',
@@ -313,10 +314,15 @@ describe('dispatchInboundToAiReply — typing indicator (#527)', () => {
 })
 
 describe('dispatchInboundToAiReply — handoff', () => {
-  it('disables auto-reply, writes a summary, and does not send on handoff', async () => {
+  it('disables auto-reply, writes a summary, and tells the customer on handoff', async () => {
     h.generateReply.mockResolvedValue({ text: '', handoff: true })
     await dispatchInboundToAiReply(ARGS)
-    expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(h.engineSendText).toHaveBeenCalledTimes(1)
+    expect(h.engineSendText.mock.calls[0][0]).toMatchObject({
+      text: DEFAULT_HANDOFF_CUSTOMER_MESSAGE,
+      aiGenerated: true,
+    })
+    // The handoff note does not use up a reply slot.
     expect(h.state.rpcCalls).toHaveLength(0)
     expect(h.state.updatePayload).toMatchObject({ ai_autoreply_disabled: true })
     expect(h.state.updatePayload?.ai_handoff_summary).toContain(
@@ -324,6 +330,40 @@ describe('dispatchInboundToAiReply — handoff', () => {
     )
     // No handoff target configured → conversation left unassigned.
     expect(h.state.updatePayload).not.toHaveProperty('assigned_agent_id')
+  })
+
+  it('sends a custom handoff message from AI_HANDOFF_MESSAGE', async () => {
+    vi.stubEnv('AI_HANDOFF_MESSAGE', 'Our team will call you soon.')
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.engineSendText.mock.calls[0][0]).toMatchObject({
+      text: 'Our team will call you soon.',
+    })
+    vi.unstubAllEnvs()
+  })
+
+  it('sends nothing on handoff when AI_HANDOFF_MESSAGE is "off"', async () => {
+    vi.stubEnv('AI_HANDOFF_MESSAGE', 'off')
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(h.state.updatePayload).toMatchObject({ ai_autoreply_disabled: true })
+    vi.unstubAllEnvs()
+  })
+
+  it('skips the handoff message when a newer inbound already arrived', async () => {
+    h.state.latestInbound = [{ message_id: 'wamid.inbound-2' }]
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(h.state.updatePayload).toMatchObject({ ai_autoreply_disabled: true })
+  })
+
+  it('keeps the handoff even if the handoff message fails to send', async () => {
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    h.engineSendText.mockRejectedValueOnce(new Error('meta down'))
+    await expect(dispatchInboundToAiReply(ARGS)).resolves.toBeUndefined()
+    expect(h.state.updatePayload).toMatchObject({ ai_autoreply_disabled: true })
   })
 
   it('routes to the configured handoff agent on handoff', async () => {
