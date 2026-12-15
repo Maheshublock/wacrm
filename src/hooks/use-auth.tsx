@@ -13,6 +13,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { DEFAULT_CURRENCY } from "@/lib/currency";
+import { resolveBranding, type AccountBranding } from "@/lib/branding";
 import {
   canEditSettings as canEditSettingsFor,
   canManageMembers as canManageMembersFor,
@@ -43,6 +44,11 @@ interface AccountSummary {
   /** Default deal currency (ISO-4217). NOT NULL DEFAULT 'USD' in the
    *  DB (migration 021); narrowed to DEFAULT_CURRENCY when absent. */
   default_currency: string;
+  /** White-label columns (migration 062). Null = product default. */
+  brand_name: string | null;
+  brand_tagline: string | null;
+  brand_logo_url: string | null;
+  brand_color: string | null;
 }
 
 /**
@@ -110,8 +116,11 @@ interface AuthContextValue {
   accountId: string | null;
   /** Role within that account. Null while loading. */
   accountRole: AccountRole | null;
-  /** Lightweight account meta — id + name + default_currency. Null while loading. */
+  /** Lightweight account meta — id + name + default_currency + brand. Null while loading. */
   account: AccountSummary | null;
+  /** The account's white-label branding, resolved against the product
+   *  defaults. Always set (defaults while loading). */
+  branding: AccountBranding;
   /** Account default deal currency. Falls back to DEFAULT_CURRENCY
    *  while loading or when no account is resolved, so callers can use
    *  it unconditionally. */
@@ -254,7 +263,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               id: account.id,
               name: account.name,
               default_currency: account.default_currency ?? DEFAULT_CURRENCY,
+              brand_name: null,
+              brand_tagline: null,
+              brand_logo_url: null,
+              brand_color: null,
             };
+            // Branding is read separately and best-effort, so a database
+            // that hasn't run migration 062 yet still loads the account.
+            const { data: brand } = await supabase
+              .from("accounts")
+              .select("brand_name, brand_tagline, brand_logo_url, brand_color")
+              .eq("id", data.account_id)
+              .maybeSingle();
+            if (brand) Object.assign(accountRow, brand);
           }
         }
 
@@ -413,6 +434,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [profile?.account_role, profile?.account_id]);
 
+  const branding = useMemo(() => resolveBranding(account), [account]);
+
   // Signed out is not a broken account — the shell redirects to /login
   // before anything reads this.
   const accountStatus: AccountStatus = !user
@@ -435,6 +458,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signOut,
         refreshProfile,
         account,
+        branding,
         defaultCurrency: account?.default_currency ?? DEFAULT_CURRENCY,
         accountStatus,
         accountStatusDetail: statusDetail,
@@ -467,6 +491,7 @@ export function useAuth(): AuthContextValue {
       },
       refreshProfile: async () => {},
       account: null,
+      branding: resolveBranding(null),
       defaultCurrency: DEFAULT_CURRENCY,
       // Outside the provider there is nothing to resolve yet — 'loading'
       // keeps the access alert from firing on, say, the login page.
