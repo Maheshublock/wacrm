@@ -125,17 +125,20 @@ describe('applyTemplate (travel)', () => {
 })
 
 describe('template registry', () => {
-  it('lists all five industries with travel and clinic ready', () => {
+  it('lists all five industries, all ready', () => {
     expect(TEMPLATE_LISTINGS).toHaveLength(5)
+    expect(TEMPLATE_LISTINGS.every((l) => l.status === 'ready')).toBe(true)
     expect(getTemplate('travel')).toBe(TRAVEL_TEMPLATE)
     expect(getTemplate('clinic')).toBe(CLINIC_TEMPLATE)
-    expect(getTemplate('real_estate')).toBeNull()
+    expect(getTemplate('bakery')).toBeNull()
     expect(isTemplateId('real_estate')).toBe(true)
     expect(isTemplateId('bakery')).toBe(false)
   })
 
   it('keeps templates free of one company\'s details', () => {
-    for (const tpl of [TRAVEL_TEMPLATE, CLINIC_TEMPLATE]) {
+    for (const l of TEMPLATE_LISTINGS) {
+      if (l.status !== 'ready') continue
+      const tpl = l.template
       const text = JSON.stringify(tpl).toLowerCase()
       for (const word of ['grabthattrip', 'gtt', '+91', '@', '₹']) {
         expect(text).not.toContain(word)
@@ -159,6 +162,18 @@ describe('template registry', () => {
       const colours = [...tpl.tags, ...tpl.pipelines.flatMap((p) => p.stages)].map((x) => x.color)
       for (const c of colours) expect(c).toMatch(/^#[0-9a-f]{6}$/)
       expect(tpl.aiInstructions).toContain('{company}')
+    }
+  })
+
+  it('applies every ready template on an empty account, then again with no changes', async () => {
+    for (const l of TEMPLATE_LISTINGS) {
+      if (l.status !== 'ready') continue
+      const { db } = fakeDb()
+      const first = await applyTemplate(db, l.template, CTX)
+      expect(first.fields.created).toBe(l.template.fields.length)
+      expect(first.pipelines.created).toBe(l.template.pipelines.length)
+      const second = await applyTemplate(db, l.template, CTX)
+      expect(second.tags.created + second.quickReplies.created).toBe(0)
     }
   })
 
