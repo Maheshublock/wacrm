@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "library": "Library"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -60,7 +61,8 @@
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
     "flows": "Flows",
-    "aiAgents": "AI Agents"
+    "aiAgents": "AI Agents",
+    "library": "Library"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -439,7 +441,8 @@
         "document": "document",
         "audio": "audio"
       },
-      "uploadFailed": "Upload failed."
+      "uploadFailed": "Upload failed.",
+      "fromLibrary": "From library"
     },
     "bubble": {
       "photo": "Photo",
@@ -3079,6 +3082,108 @@
       "submitFailed": "Failed to submit template.",
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
+    }
+  },
+  "Library": {
+    "page": {
+      "title": "Library",
+      "description": "Your products, services and answers to common questions, ready to send in any chat. The AI agent answers from them too.",
+      "tabs": {
+        "product": "Products",
+        "service": "Services",
+        "faq": "FAQs"
+      },
+      "add": {
+        "product": "Add product",
+        "service": "Add service",
+        "faq": "Add FAQ"
+      },
+      "search": "Search the library",
+      "loading": "Loading the library...",
+      "noResults": "Nothing matches your search.",
+      "empty": {
+        "product": "No products yet",
+        "service": "No services yet",
+        "faq": "No FAQs yet"
+      },
+      "emptyHint": {
+        "product": "Add what you sell with its price, photo and link. Your team can send it from any chat in two clicks.",
+        "service": "Add the services you offer, with prices and details.",
+        "faq": "Add the questions customers ask most, with your answers. The AI agent uses them too."
+      },
+      "hidden": "Hidden",
+      "link": "Link",
+      "copy": "Copy",
+      "copied": "Message text copied",
+      "copyFailed": "Couldn't copy",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Click again to delete",
+      "deleted": "Deleted",
+      "deleteFailed": "Failed to delete"
+    },
+    "form": {
+      "newTitle": {
+        "product": "New product",
+        "service": "New service",
+        "faq": "New FAQ"
+      },
+      "editTitle": {
+        "product": "Edit product",
+        "service": "Edit service",
+        "faq": "Edit FAQ"
+      },
+      "aiNote": "Your team can send this from any chat, and the AI agent answers from it.",
+      "name": "Name",
+      "question": "Question",
+      "details": "Details",
+      "answer": "Answer",
+      "titlePlaceholder": {
+        "product": "e.g. Kerala Backwaters 5N/6D",
+        "service": "e.g. Dubai visa assistance",
+        "faq": "e.g. What documents do I need?"
+      },
+      "bodyPlaceholder": {
+        "product": "What's included, highlights, dates...",
+        "service": "What you do, how long it takes, what the customer gets...",
+        "faq": "Your answer, as you'd write it to a customer"
+      },
+      "price": "Price",
+      "currency": "Currency",
+      "priceNote": "Price note",
+      "priceNotePlaceholder": "per person",
+      "category": "Category",
+      "categoryPlaceholder": "e.g. International tours",
+      "link": "Link",
+      "photo": "Photo",
+      "addPhoto": "Add photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove",
+      "photoHint": "PNG, JPG or WebP, up to 5 MB.",
+      "imageWrongType": "Use a PNG, JPG or WebP image.",
+      "imageTooBig": "The photo must be 5 MB or smaller.",
+      "imageUploadFailed": "Photo upload failed: {message}",
+      "active": "Show to the team and the AI",
+      "activeHint": "Turn off to hide it without deleting.",
+      "nameRequired": "Add a name",
+      "questionRequired": "Add the question",
+      "answerRequired": "Add the answer",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "saveFailed": "Failed to save",
+      "aiSyncFailed": "Saved, but the AI agent couldn't be updated. Save again to retry."
+    },
+    "picker": {
+      "title": "Send from library",
+      "description": "Pick an item: its text goes into your message, where you can edit it before sending.",
+      "search": "Search products, services and FAQs",
+      "all": "All",
+      "loading": "Loading...",
+      "noResults": "Nothing matches your search.",
+      "emptyLibrary": "Your library is empty.",
+      "openLibrary": "Add items in the Library"
     }
   }
 }
