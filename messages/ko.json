@@ -41,7 +41,8 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "library": "라이브러리"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -60,7 +61,8 @@
     "menuSettings": "설정",
     "menuSignOut": "로그아웃",
     "flows": "플로우",
-    "aiAgents": "AI 에이전트"
+    "aiAgents": "AI 에이전트",
+    "library": "라이브러리"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -439,7 +441,8 @@
         "document": "문서",
         "audio": "오디오"
       },
-      "uploadFailed": "업로드에 실패했습니다."
+      "uploadFailed": "업로드에 실패했습니다.",
+      "fromLibrary": "라이브러리에서"
     },
     "bubble": {
       "photo": "사진",
@@ -3079,6 +3082,108 @@
       "submitFailed": "템플릿을 제출하지 못했습니다.",
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
+    }
+  },
+  "Library": {
+    "page": {
+      "title": "라이브러리",
+      "description": "상품, 서비스, 자주 묻는 질문의 답변을 모든 채팅에서 바로 보낼 수 있습니다. AI 에이전트도 이 내용으로 답변합니다.",
+      "tabs": {
+        "product": "상품",
+        "service": "서비스",
+        "faq": "자주 묻는 질문"
+      },
+      "add": {
+        "product": "상품 추가",
+        "service": "서비스 추가",
+        "faq": "질문 추가"
+      },
+      "search": "라이브러리 검색",
+      "loading": "라이브러리를 불러오는 중...",
+      "noResults": "검색 결과가 없습니다.",
+      "empty": {
+        "product": "아직 상품이 없습니다",
+        "service": "아직 서비스가 없습니다",
+        "faq": "아직 질문이 없습니다"
+      },
+      "emptyHint": {
+        "product": "가격, 사진, 링크와 함께 판매하는 상품을 추가하세요. 팀이 모든 채팅에서 두 번의 클릭으로 보낼 수 있습니다.",
+        "service": "가격과 세부 정보와 함께 제공하는 서비스를 추가하세요.",
+        "faq": "고객이 자주 묻는 질문과 답변을 추가하세요. AI 에이전트도 사용합니다."
+      },
+      "hidden": "숨김",
+      "link": "링크",
+      "copy": "복사",
+      "copied": "메시지 텍스트가 복사되었습니다",
+      "copyFailed": "복사하지 못했습니다",
+      "edit": "편집",
+      "delete": "삭제",
+      "confirmDelete": "한 번 더 누르면 삭제",
+      "deleted": "삭제됨",
+      "deleteFailed": "삭제하지 못했습니다"
+    },
+    "form": {
+      "newTitle": {
+        "product": "새 상품",
+        "service": "새 서비스",
+        "faq": "새 질문"
+      },
+      "editTitle": {
+        "product": "상품 편집",
+        "service": "서비스 편집",
+        "faq": "질문 편집"
+      },
+      "aiNote": "팀이 모든 채팅에서 보낼 수 있고, AI 에이전트도 이 내용으로 답변합니다.",
+      "name": "이름",
+      "question": "질문",
+      "details": "세부 정보",
+      "answer": "답변",
+      "titlePlaceholder": {
+        "product": "예: 케랄라 5박 6일",
+        "service": "예: 두바이 비자 지원",
+        "faq": "예: 어떤 서류가 필요한가요?"
+      },
+      "bodyPlaceholder": {
+        "product": "포함 사항, 하이라이트, 날짜...",
+        "service": "하는 일, 소요 기간, 고객이 받는 것...",
+        "faq": "고객에게 쓰듯이 답변을 적으세요"
+      },
+      "price": "가격",
+      "currency": "통화",
+      "priceNote": "가격 메모",
+      "priceNotePlaceholder": "1인당",
+      "category": "카테고리",
+      "categoryPlaceholder": "예: 해외 여행",
+      "link": "링크",
+      "photo": "사진",
+      "addPhoto": "사진 추가",
+      "changePhoto": "사진 변경",
+      "removePhoto": "삭제",
+      "photoHint": "PNG, JPG 또는 WebP, 최대 5MB.",
+      "imageWrongType": "PNG, JPG 또는 WebP 이미지를 사용하세요.",
+      "imageTooBig": "사진은 5MB 이하여야 합니다.",
+      "imageUploadFailed": "사진 업로드 실패: {message}",
+      "active": "팀과 AI에 표시",
+      "activeHint": "끄면 삭제하지 않고 숨깁니다.",
+      "nameRequired": "이름을 입력하세요",
+      "questionRequired": "질문을 입력하세요",
+      "answerRequired": "답변을 입력하세요",
+      "cancel": "취소",
+      "save": "저장",
+      "saving": "저장 중...",
+      "saved": "저장됨",
+      "saveFailed": "저장하지 못했습니다",
+      "aiSyncFailed": "저장되었지만 AI 에이전트를 업데이트하지 못했습니다. 다시 저장해 주세요."
+    },
+    "picker": {
+      "title": "라이브러리에서 보내기",
+      "description": "항목을 고르면 텍스트가 메시지에 들어가며, 보내기 전에 편집할 수 있습니다.",
+      "search": "상품, 서비스, 질문 검색",
+      "all": "전체",
+      "loading": "불러오는 중...",
+      "noResults": "검색 결과가 없습니다.",
+      "emptyLibrary": "라이브러리가 비어 있습니다.",
+      "openLibrary": "라이브러리에서 항목 추가"
     }
   }
 }

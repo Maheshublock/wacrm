@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "library": "Biblioteca"
   },
   "Header": {
     "dashboard": "Panel",
@@ -60,7 +61,8 @@
     "menuSettings": "Configuración",
     "menuSignOut": "Cerrar sesión",
     "flows": "Flujos",
-    "aiAgents": "Agentes de IA"
+    "aiAgents": "Agentes de IA",
+    "library": "Biblioteca"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -439,7 +441,8 @@
         "document": "documento",
         "audio": "audio"
       },
-      "uploadFailed": "Falló la carga."
+      "uploadFailed": "Falló la carga.",
+      "fromLibrary": "Desde la biblioteca"
     },
     "bubble": {
       "photo": "Foto",
@@ -3079,6 +3082,108 @@
       "submitFailed": "Error al enviar la plantilla.",
       "metaApiStatus": "Error de la API de Meta: {status}",
       "syncFailed": "Error al sincronizar las plantillas"
+    }
+  },
+  "Library": {
+    "page": {
+      "title": "Biblioteca",
+      "description": "Tus productos, servicios y respuestas a preguntas frecuentes, listos para enviar en cualquier chat. El agente de IA también responde con ellos.",
+      "tabs": {
+        "product": "Productos",
+        "service": "Servicios",
+        "faq": "Preguntas frecuentes"
+      },
+      "add": {
+        "product": "Añadir producto",
+        "service": "Añadir servicio",
+        "faq": "Añadir pregunta"
+      },
+      "search": "Buscar en la biblioteca",
+      "loading": "Cargando la biblioteca...",
+      "noResults": "Nada coincide con tu búsqueda.",
+      "empty": {
+        "product": "Aún no hay productos",
+        "service": "Aún no hay servicios",
+        "faq": "Aún no hay preguntas"
+      },
+      "emptyHint": {
+        "product": "Añade lo que vendes con precio, foto y enlace. Tu equipo podrá enviarlo desde cualquier chat en dos clics.",
+        "service": "Añade los servicios que ofreces, con precios y detalles.",
+        "faq": "Añade las preguntas más habituales con tus respuestas. El agente de IA también las usa."
+      },
+      "hidden": "Oculto",
+      "link": "Enlace",
+      "copy": "Copiar",
+      "copied": "Texto copiado",
+      "copyFailed": "No se pudo copiar",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "confirmDelete": "Pulsa otra vez para eliminar",
+      "deleted": "Eliminado",
+      "deleteFailed": "No se pudo eliminar"
+    },
+    "form": {
+      "newTitle": {
+        "product": "Nuevo producto",
+        "service": "Nuevo servicio",
+        "faq": "Nueva pregunta"
+      },
+      "editTitle": {
+        "product": "Editar producto",
+        "service": "Editar servicio",
+        "faq": "Editar pregunta"
+      },
+      "aiNote": "Tu equipo puede enviarlo desde cualquier chat y el agente de IA responde con ello.",
+      "name": "Nombre",
+      "question": "Pregunta",
+      "details": "Detalles",
+      "answer": "Respuesta",
+      "titlePlaceholder": {
+        "product": "p. ej. Paquete Kerala 5N/6D",
+        "service": "p. ej. Asistencia de visado para Dubái",
+        "faq": "p. ej. ¿Qué documentos necesito?"
+      },
+      "bodyPlaceholder": {
+        "product": "Qué incluye, puntos destacados, fechas...",
+        "service": "Qué haces, cuánto tarda, qué recibe el cliente...",
+        "faq": "Tu respuesta, como se la escribirías a un cliente"
+      },
+      "price": "Precio",
+      "currency": "Moneda",
+      "priceNote": "Nota del precio",
+      "priceNotePlaceholder": "por persona",
+      "category": "Categoría",
+      "categoryPlaceholder": "p. ej. Viajes internacionales",
+      "link": "Enlace",
+      "photo": "Foto",
+      "addPhoto": "Añadir foto",
+      "changePhoto": "Cambiar foto",
+      "removePhoto": "Quitar",
+      "photoHint": "PNG, JPG o WebP, hasta 5 MB.",
+      "imageWrongType": "Usa una imagen PNG, JPG o WebP.",
+      "imageTooBig": "La foto debe pesar 5 MB o menos.",
+      "imageUploadFailed": "Error al subir la foto: {message}",
+      "active": "Mostrar al equipo y a la IA",
+      "activeHint": "Desactívalo para ocultarlo sin borrarlo.",
+      "nameRequired": "Añade un nombre",
+      "questionRequired": "Añade la pregunta",
+      "answerRequired": "Añade la respuesta",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "saving": "Guardando...",
+      "saved": "Guardado",
+      "saveFailed": "No se pudo guardar",
+      "aiSyncFailed": "Guardado, pero no se pudo actualizar el agente de IA. Guarda de nuevo para reintentar."
+    },
+    "picker": {
+      "title": "Enviar desde la biblioteca",
+      "description": "Elige un elemento: su texto va a tu mensaje y puedes editarlo antes de enviar.",
+      "search": "Buscar productos, servicios y preguntas",
+      "all": "Todo",
+      "loading": "Cargando...",
+      "noResults": "Nada coincide con tu búsqueda.",
+      "emptyLibrary": "Tu biblioteca está vacía.",
+      "openLibrary": "Añade elementos en la Biblioteca"
     }
   }
 }
